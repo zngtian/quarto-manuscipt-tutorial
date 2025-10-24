@@ -55,14 +55,21 @@ df["Depth(km)"].plot.hist(bins=50, density=True)
 Scatter plot the spatial locations of events
 
 ```{python}
-#| label: fig-spatial-plot
-#| fig-cap: Locations of earthquakes on La Palma since 2017.
-#| fig-alt: "A scatterplot of earthquake locations plotting latitude against longitude."
+# | label: fig-spatial-plot
+# | fig-cap: Earthquakes on La Palma since 2017.
+# | fig-alt: "A scatterplot of earthquake locations plotting latitude against longitude."
 from matplotlib import colormaps
-cmap = colormaps['viridis_r']
-ax = df.plot.scatter(x="Longitude", y="Latitude", 
-                     s=47-df["Depth(km)"], c=df["Magnitude"], 
-                     figsize=(12,10), grid="on", cmap=cmap)
+
+cmap = colormaps["viridis_r"]
+ax = df.plot.scatter(
+    x="Longitude",
+    y="Latitude",
+    s=47 - df["Depth(km)"],
+    c=df["Magnitude"],
+    figsize=(12, 10),
+    grid="on",
+    cmap=cmap,
+)
 colorbar = ax.collections[0].colorbar
 colorbar.set_label("Magnitude")
 

@@ -1,5 +1,5 @@
 ---
-title: La Palma Earthquakes
+title: La Palma Earthquake Mechanisms
 author:
   - name: Steve Purves
     orcid: 0000-0002-0760-5497
@@ -41,18 +41,19 @@ jupyter: python3
 ```{python}
 import matplotlib.pyplot as plt
 import numpy as np
-eruptions = [1492, 1585, 1646, 1677, 1712, 1949, 1971, 2021]
+
+eruptions = [1492, 1585, 1646, 1677, 1712, 1949, 1971, 1992, 2021]
 ```
 
 ```{python}
-#| label: fig-timeline
-#| fig-cap: Timeline of recent earthquakes on La Palma
-#| fig-alt: An event plot of the years of the last 8 eruptions on La Palma.
+# | label: fig-timeline
+# | fig-cap: Timeline of recent earthquakes on La Palma
+# | fig-alt: An event plot of the years of the last 8 eruptions on La Palma.
 
-plt.figure(figsize=(6, 1))
-plt.eventplot(eruptions, lineoffsets=0, linelengths=0.1, color='black')
+plt.figure(figsize=(6.5, 1))
+plt.eventplot(eruptions, lineoffsets=0, linelengths=0.1, color="black")
 plt.gca().axes.get_yaxis().set_visible(False)
-plt.ylabel('')
+plt.ylabel("")
 plt.show()
 ```
 
